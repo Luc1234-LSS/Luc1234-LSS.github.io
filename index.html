@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Küchenglück – Rezepte für alles</title>
+<title>Schlemmerglück – Rezepte für alles</title>
 <style>
 body{font-family:system-ui,sans-serif;background:#fff8f0;color:#5a3b1e;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;text-align:center}
 .spin{width:42px;height:42px;border:5px solid #f0d9b5;border-top-color:#c97b2d;border-radius:50%;margin:0 auto 14px;animation:dr 1s linear infinite}
@@ -12,19 +12,42 @@ button{font-size:1rem;padding:.6em 1.2em;border-radius:10px;border:1px solid #c9
 </style>
 </head>
 <body>
-<div id="boot"><div class="spin"></div><div>🍰 Küchenglück wird geladen …</div></div>
+<div id="boot"><div class="spin"></div><div>🍰 Schlemmerglück wird geladen …</div></div>
 <script>
 (function(){
 var NS="backen";
 var VERDATEI="kg-codever-6k0uo7d1uy3u9qlr9erc";
 var CODEDATEI="kg-code-m7qojunspbd70mjvgahz";
-function fehler(){document.getElementById("boot").innerHTML="⚠️ Küchenglück konnte nicht geladen werden.<br>Bitte Internet prüfen und:<br><br><button onclick=\"location.reload()\">🔄 Nochmal versuchen</button><br><br><small>Oder direkt: perchance.org/backen</small>";}
+function fehler(){document.getElementById("boot").innerHTML="⚠️ Schlemmerglück konnte nicht geladen werden.<br>Bitte Internet prüfen und:<br><br><button onclick=\"location.reload()\">🔄 Nochmal versuchen</button><br><br><small>Oder direkt: perchance.org/backen</small>";}
 var fertig=false;
 setTimeout(function(){if(!fertig)fehler();},25000);
 fetch("https://editable.uploads.dev/file/"+NS+"/"+VERDATEI+"?t="+Date.now())
 .then(function(r){if(!r.ok)throw 0;return r.json();})
 .then(function(ver){return fetch("https://editable.uploads.dev/file/"+NS+"/"+CODEDATEI+"?v="+encodeURIComponent(ver.v)).then(function(r){if(!r.ok)throw 0;return r.text();});})
-.then(function(code){if(typeof code!=="string"||code.length<50000||code.indexOf("grid")<0)throw 0;fertig=true;document.open();document.write(code);document.close();})
+.then(function(code){
+  if(typeof code!=="string"||code.length<50000||code.indexOf("grid")<0)throw 0;
+  fertig=true;
+  var h=location.hash||"";
+  document.open();document.write(code);document.close();
+  /* 🔗 Link-Zusatz (#r=, #suche=, #admin) überlebt document.write nicht – wiederherstellen + nach dem Start öffnen */
+  if(h&&h.length>1){
+    try{ history.replaceState(null,"",h); }catch(e){}
+    var n=0;
+    (function warte(){
+      n++;
+      try{
+        if(h.indexOf("#admin")===0){ if(typeof adminOeffnen==="function") adminOeffnen(); return; }
+        if(typeof window.__BOOT_FERTIG!=="undefined"&&window.__BOOT_FERTIG){
+          if(h.indexOf("#r=")===0){ if(typeof oeffneLink==="function") oeffneLink(); }
+          else if(h.indexOf("#suche=")===0){ if(typeof oeffneSucheHash==="function") oeffneSucheHash(); }
+          return;
+        }
+      }catch(e){}
+      if(n<150) setTimeout(warte,200);
+      else{ try{ if(h.indexOf("#r=")===0&&typeof oeffneLink==="function") oeffneLink(); else if(h.indexOf("#suche=")===0&&typeof oeffneSucheHash==="function") oeffneSucheHash(); }catch(e){} }
+    })();
+  }
+})
 .catch(fehler);
 })();
 </script>
