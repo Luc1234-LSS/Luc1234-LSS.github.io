@@ -28,6 +28,8 @@ fetch("https://editable.uploads.dev/file/"+NS+"/"+VERDATEI+"?t="+Date.now())
   if(typeof code!=="string"||code.length<50000||code.indexOf("grid")<0)throw 0;
   fertig=true;
   var h=location.hash||"";
+  try{ window.__KG_HASH=h; }catch(e){}
+  try{ if(h&&h.length>1) localStorage.setItem("kk_startziel",h); }catch(e){}
   document.open();document.write(code);document.close();
   /* 🔗 Link-Zusatz (#r=, #suche=, #admin, #regie) überlebt document.write nicht – wiederherstellen + nach dem Start öffnen */
   if(h&&h.length>1){
