@@ -29,7 +29,7 @@ fetch("https://editable.uploads.dev/file/"+NS+"/"+VERDATEI+"?t="+Date.now())
   fertig=true;
   var h=location.hash||"";
   document.open();document.write(code);document.close();
-  /* 🔗 Link-Zusatz (#r=, #suche=, #admin) überlebt document.write nicht – wiederherstellen + nach dem Start öffnen */
+  /* 🔗 Link-Zusatz (#r=, #suche=, #admin, #regie) überlebt document.write nicht – wiederherstellen + nach dem Start öffnen */
   if(h&&h.length>1){
     try{ history.replaceState(null,"",h); }catch(e){}
     var n=0;
@@ -37,6 +37,7 @@ fetch("https://editable.uploads.dev/file/"+NS+"/"+VERDATEI+"?t="+Date.now())
       n++;
       try{
         if(h.indexOf("#admin")===0){ if(typeof adminOeffnen==="function") adminOeffnen(); return; }
+        if(h.indexOf("#regie")===0){ if(typeof regieOeffnen==="function") regieOeffnen(); return; }
         if(typeof window.__BOOT_FERTIG!=="undefined"&&window.__BOOT_FERTIG){
           if(h.indexOf("#r=")===0){ if(typeof oeffneLink==="function") oeffneLink(); }
           else if(h.indexOf("#suche=")===0){ if(typeof oeffneSucheHash==="function") oeffneSucheHash(); }
